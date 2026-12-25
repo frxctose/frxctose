@@ -39,6 +39,10 @@ title: Home
   .backdrop img {
     -webkit-mask-image: none;
     mask-image: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
   }
 }
 </style>
@@ -100,14 +104,14 @@ title: Home
 
 <div class="stage">
   <div class="home-menu collage">
-    <a href="{{ '/events' | relative_url }}" class="home-tile"
+    <a href="{{ '/events' | relative_url }}" class="home-tile" data-label="over"
        style="--l:44%; --t:25%; --w:25%; --r:0deg;
               --dl:46%; --dt:26%; --dw:26%; --dr:0deg;
               --z:3;">
       <img src="{{ '/assets/images/TV.png' | relative_url }}" alt="">
       <span>Events</span>
     </a>
-    <a href="{{ '/about' | relative_url }}" class="home-tile"
+    <a href="{{ '/about' | relative_url }}" class="home-tile" data-label="above"
        style="--l:-3%; --t:25%; --w:30%; --r:0deg;
               --dl:-8%; --dt:27%; --dw:31%; --dr:0deg;">
       <img src="{{ '/assets/images/SOUNDSYSTEM.png' | relative_url }}" alt="">

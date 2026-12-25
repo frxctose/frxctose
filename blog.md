@@ -55,6 +55,7 @@ permalink: /blog/
   background: rgba(255, 255, 255, 0.06);
   padding: 0.75rem;
   transition: transform 0.2s ease;
+  min-width: 0; 
 }
 
 .post-card:hover {
@@ -107,6 +108,9 @@ permalink: /blog/
   color: #ffff00;
   background: rgba(0, 0, 0, 0.25);
   -webkit-text-stroke: 0.5px #ba00ff;
+  max-width: 100%;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .status-current {

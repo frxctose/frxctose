@@ -23,6 +23,7 @@ permalink: /photos/
   background: rgba(255, 255, 255, 0.06);
   padding: 0.5rem;
   transition: transform 0.2s ease;
+  min-width: 0; 
 }
 
 .photo-card:hover {

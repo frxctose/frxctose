@@ -25,7 +25,7 @@ nav a {
 
 .stage {
   --chrome: 11rem;                /* height of nav + heading + intro text; tune this */
-  height: calc(110svh - var(--chrome));
+  height: 790px;
   container-type: size;           /* lets children use cqw / cqh units */              
   display: grid;
   place-items: center;
@@ -108,7 +108,7 @@ nav a {
 .collage {
   position: relative;
   aspect-ratio: 3 / 2;
-  width: min(140cqw, 150cqh);        /* desktop: 3:2 */
+  width: min(100cqw, 150cqh);        /* desktop: 3:2 */
 }
 
 /* Default: ≤1400px positions (and everything below inherits these) */
@@ -120,6 +120,37 @@ nav a {
   z-index: var(--z, 1);
   transform: rotate(var(--r, 0deg));
   transition: transform 0.3s ease;
+}
+
+/* Labels: absolute positioning relative to the tile */
+.collage .home-tile span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  top: 100%;                    /* default: below */
+  margin-top: 0.25rem;
+  text-shadow: 0 0 4px #757575, 0 0 8px #757575;
+}
+
+/* Label above the image */
+.collage .home-tile[data-label="above"] span {
+  top: auto;
+  bottom: 100%;
+  margin-top: 0;
+  margin-bottom: 0.25rem;
+  text-shadow: 0 0 4px #757575, 0 0 8px #757575;
+}
+
+/* Label overlaid on top of the image */
+.collage .home-tile[data-label="over"] span {
+  top: 65%;
+  left: 46%;
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  white-space: nowrap;
 }
 
 /* Wide desktop: >1400px uses the --dl/--dt/--dw/--dr set */
@@ -238,10 +269,10 @@ body.has-sidebar nav {
   flex-direction: column;
   gap: 1rem;
   padding: 3rem 1.5rem;
+  min-width: 0;  
 }
 
-body.has-sidebar main   { grid-area: main;   padding: 2rem; }
-body.has-sidebar footer { grid-area: footer; padding: 1rem 2rem; }
+body.has-sidebar main   { grid-area: main;   padding: 2rem; min-width: 0; overflow-x: hidden;  }
 
 /* Mobile Sidebar Menu */
 @media (max-width: 600px) {
@@ -255,6 +286,9 @@ body.has-sidebar footer { grid-area: footer; padding: 1rem 2rem; }
     flex-direction: row;
     display: block;
     flex-wrap: wrap;
+    min-width: 0;  
   }
+
+  body.has-sidebar main   { grid-area: main;   padding: 1rem; min-width: 0; overflow-x: hidden;  }
 }
 
