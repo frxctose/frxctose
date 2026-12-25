@@ -1,11 +1,25 @@
 title: Frxctose
-description: Frxctose FLINTA focused party 
-baseurl: "/frxctose"
-url: "https://haider-timur.github.io"
+description: Frxctose FLINTA focused party
+baseurl: ""
+url: "https://frxctose.com"
 
+future: true
 
 collections:
   events:
     output: true
     permalink: /:collection/:path/
+  blog:
+    output: true
+    permalink: /:collection/:path/
+  photos:
+    output: true
+    permalink: /:collection/:path/
 
+defaults:
+  - scope: { path: "", type: events }
+    values: { layout: event }
+  - scope: { path: "", type: blog }
+    values: { layout: blogpost }
+  - scope: { path: "", type: photos }
+    values: { layout: album }

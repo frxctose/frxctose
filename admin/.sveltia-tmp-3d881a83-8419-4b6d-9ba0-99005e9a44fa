@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+backend:
+  name: github
+  repo: haider-timur/frxctose
+media_folder: /assets/images
+public_folder: /frxctose/assets/images
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: /_blog/
+    fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Date
+        name: date
+        widget: datetime
+        type: date
+      - label: Body
+        name: body
+        widget: richtext
+      - label: Layout
+        name: layout
+        widget: hidden
+        default: blogpost
+      - label: Status
+        name: status
+        widget: select
+        options:
+          - past
+          - upcoming
+  - name: events
+    label: Events
+    label_singular: Event
+    folder: /_events/
+    fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Date
+        name: date
+        widget: datetime
+        type: date
+      - label: Body
+        name: body
+        widget: richtext
+      - label: Layout
+        name: layout
+        widget: hidden
+        default: event
+      - label: Status
+        name: status
+        widget: select
+        options:
+          - past
+          - upcoming
+        multiple: true
+        unique: true
+  - name: photos
+    label: Photos
+    label_singular: Photo
+    folder: /_photos/
+    fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Date
+        name: date
+        widget: datetime
+        type: date
+      - label: Layout
+        name: layout
+        widget: hidden
+        default: album
+      - name: Image
+        label: image
+        widget: image
+        multiple: true

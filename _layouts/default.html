@@ -14,7 +14,13 @@
 
 
 </head>
-<body class="{% if page.url == '/' %}is-home{% else %}has-sidebar{% endif %}">
+
+{% assign is_home = false %}
+{% if page.url == '/' or page.url == '/index.html' %}
+  {% assign is_home = true %}
+{% endif %}
+
+<body class="{% if is_home %}has-sidebar-mobile-only{% else %}has-sidebar{% endif %}">
 
   {% unless page.url == '/' %}
     {% include nav.html %}

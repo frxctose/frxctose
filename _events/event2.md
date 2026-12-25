@@ -1,10 +1,8 @@
 ---
 layout: event
-lang: en
-status: current
+status: past
 title: "jk"
 date: 2026-01-02
-images: 
 ---
 
 
