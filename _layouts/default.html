@@ -128,24 +128,6 @@
       user-select: none;
     }
 
-    /* ---------- Push page content down so the fixed event bar doesn't cover it ---------- */
-    body {
-      padding-top: 3.5rem;          /* ≈ height of the event bar; tune */
-    }
-
-    @media (max-width: 900px) {
-      body { padding-top: 2.5rem; }
-    }
-
-    /* Sidebar needs to also be pushed down (nav uses position: sticky; top: 0) */
-    body.has-sidebar nav {
-      top: 3.5rem;                  /* stick below the event bar */
-      height: calc(100vh - 3.5rem);
-    }
-
-    @media (max-width: 900px) {
-      body.has-sidebar nav { top: 2.5rem; }
-    }
   </style>
 </head>
 

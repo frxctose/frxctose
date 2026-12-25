@@ -6,6 +6,7 @@ body {
     margin: 0 auto;
     background-color: #ff5ae0;
     color: #fff; 
+    padding-top: 2rem;
 }
 
 
@@ -29,7 +30,7 @@ nav a {
   container-type: size;           /* lets children use cqw / cqh units */              
   display: grid;
   place-items: center;
-  margin-top: -4rem; 
+  margin-top: -1rem; 
 }
 
 
@@ -207,7 +208,7 @@ body.has-sidebar nav {
 
 body.has-sidebar main   { grid-area: main;   padding: 2rem; min-width: 0; overflow-x: hidden;  }
 
-/* Mobile Sidebar Menu */
+/* Mobile Topbar Menu */
 @media (max-width: 600px) {
   body.has-sidebar {
     grid-template-columns: 1fr;
@@ -218,10 +219,14 @@ body.has-sidebar main   { grid-area: main;   padding: 2rem; min-width: 0; overfl
     height: auto;
     flex-direction: row;
     display: block;
+    padding-top: 3rem;
+    padding-bottom: 0;
+    padding-left: 1rem;
+    padding-right: 1rem;
     flex-wrap: wrap;
     min-width: 0;  
   }
 
-  body.has-sidebar main   { grid-area: main;   padding: 1rem; min-width: 0; overflow-x: hidden;  }
+  body.has-sidebar main   { grid-area: main;   padding: 0; min-width: 0; overflow-x: hidden;  }
 }
 

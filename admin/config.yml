@@ -82,6 +82,9 @@ collections:
         name: date
         widget: datetime
         type: date
+      - name: body
+        label: Body
+        widget: richtext
       - label: Layout
         name: layout
         widget: hidden
