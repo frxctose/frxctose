@@ -58,50 +58,6 @@ title: Home
   </picture>
 </div>
 
-<!--Latest events bar-->
-{% assign now = site.time | date: "%s" | plus: 0 %}
-{% assign upcoming_events = site.events | where_exp: "e", "e.status == 'upcoming'" | sort: "date" %}
-
-{% comment %} Build an array of only non-past events {% endcomment %}
-{% assign active_events = "" | split: "" %}
-{% for event in upcoming_events %}
-  {% assign event_ts = event.date | date: "%s" | plus: 0 %}
-  {% if event_ts >= now %}
-    {% assign active_events = active_events | push: event %}
-  {% endif %}
-{% endfor %}
-
-{% if active_events.size > 0 %}
-<div class="event-bar">
-  <span class="event-bar-label">UPCOMING:</span>
-  <div class="event-bar-list">
-    {% for event in active_events limit: 3 %}
-      <a href="{{ event.url | relative_url }}"
-         class="event-bar-item"
-         data-event-date="{{ event.date | date: '%Y-%m-%d' }}">
-        <span class="event-bar-title">{{ event.title }}</span>
-        <span class="event-bar-date">{{ event.date | date: "%b %d" }}</span>
-      </a>
-    {% endfor %}
-  </div>
-</div>
-{% endif %}
-
-<script>
-  (function() {
-    var bar = document.querySelector('.event-bar');
-    if (!bar) return;
-    var items = bar.querySelectorAll('.event-bar-item');
-    var now = new Date();
-    items.forEach(function(item) {
-      var iso = item.dataset.eventDate;
-      if (!iso) return;
-      if (new Date(iso) < now) item.remove();
-    });
-    if (!bar.querySelector('.event-bar-item')) bar.remove();
-  })();
-</script>
-
 <div class="stage">
   <div class="home-menu collage">
     <a href="{{ '/events' | relative_url }}" class="home-tile" data-label="over"
